@@ -1,1 +1,1 @@
-Intro to project.
+For our final team project we have built a system that will allow for the user to read data from their car on a LCD screen that can be read while driving. This will allow for the driver of the vehicle to not have to remove their eyes from the road for such long periods of time. The information will be passed to a Raspberry Pi via a Bluetooth connection from OBD-II. The OBD-II will be connected into the car to generate the information. 
