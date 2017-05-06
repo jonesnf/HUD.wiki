@@ -1,7 +1,1 @@
-Raspberry Pi 3
-
-Ultrasonic sensor
-
-Bluetooth
-
-OBD-II
+Bluetooth and an OBD-II where used in this project to read in the data from the car and display that data onto a computer screen. While the original idea was to use a Rasberry Pi 3 to control the system and then display the data onto an LCD screen this ultimately didn't happen. This is because we never could get the OBD-II to connect to the Bluetooth of the Rasberry Pi and the LCD screen was to small to be able to read what data was being displayed onto it. 
