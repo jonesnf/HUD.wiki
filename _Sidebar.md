@@ -5,7 +5,7 @@
 
 # Implementation
  - [Code](https://github.com/jonesnf/HUD/wiki/Code)
- - [Libraries Used]()
+ - [Libraries Used](https://github.com/jonesnf/HUD/wiki/Links-to-Libraries-Used)
  - [Demo](https://github.com/jonesnf/HUD/wiki/Demo)
  - [Member Contributions](https://github.com/jonesnf/HUD/wiki/Member-Contributions)
 
