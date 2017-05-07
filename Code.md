@@ -59,4 +59,11 @@ All these lines do is tell the ELM327 to reset itself, and then turn the echo fu
           newData = self.interpret(data)
           print(newData)
 
-The following lines show 
+The following lines show the commands used to send data that can be sent using CAN communication to our ECU.  Let's break up the uncommented command `010C`.  The first byte `01`, lets the ECU know that we are requesting it to show us current data [2]
+
+
+
+
+
+References:
+[2] https://www.elmelectronics.com/wp-content/uploads/2016/07/ELM327DS.pdf
