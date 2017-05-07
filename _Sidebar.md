@@ -7,6 +7,7 @@
  - [Code](https://github.com/jonesnf/HUD/wiki/Code)
  - [Libraries Used]()
  - [Demo](https://github.com/jonesnf/HUD/wiki/Demo)
+ - [Member Contributions](https://github.com/jonesnf/HUD/wiki/Member-Contributions)
 
 # Moving Forward
  - [Further Work]()
