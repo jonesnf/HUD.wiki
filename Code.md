@@ -47,6 +47,7 @@ The `wx.PostEvent` function will be covered later, in the threading section.  Fo
       x = self.read_cmd()
       print(x)
 
+
 All these lines do is tell the ELM327 to reset itself, and then turn the echo function off, since we don't care to see what we are sending it.  There are other parameters that one can play around with, including: turning on/off linefeeds, turning low power mode on, or turning headers on.  Most of these functions are not of great importance to us, and therefore we do not deal with them.  From there we are ready to send commands to the ECU to gather some data.  
 
        self.send_command("010D")   #OBD command used to gather data about current RPMs
@@ -59,7 +60,14 @@ All these lines do is tell the ELM327 to reset itself, and then turn the echo fu
           newData = self.interpret(data)
           print(newData)
 
-The following lines show the commands used to send data that can be sent using CAN communication to our ECU.  Let's break up the uncommented command `010C`.  The first byte `01`, lets the ECU know that we are requesting it to show us current data [2]
+The following lines show the commands used to send data that can be sent using CAN communication to our ECU.  Let's break up the uncommented command `010C`.  The first byte `01`, lets the ECU know that we are requesting it to show us current data [2].  The next byte `0C` is the code used to let the ECU know that we are looking for RPM data.  So, putting the two bytes together, we are asking the ECU to send us current data about the car's RPM. The commented line works the exact same way but instead we send the code asking for speed, `0D`.  Finally, we have a infinite while loop that continuously sends carriage return statements (actually handled in our own `send_command` function), which will tell  the ELM327 chip to keep returning the data for the last sent commmand, RPM in our case. 
+
+### Threading
+  Finally, the last important aspect of our code is the use of threading.  This was sought to be implemented so we could have a way to display real time data of our car onto our UI.  Threading in python essentially works like this: You first create a "worker" who is a single thread of processing power that will go out and do a certain job in the background, so that you can continue to run your program without much interruption.  This is a specific aspect of parallel programming, so this experience served as a really cool introduction into the field.  The next thing done so that we are actually doing some real processing in parallel, is the introduction of another worker.  This worker, worker_2, is now in charge of collecting the speed data, while worker_1 is responsible for collecting RPM data.  Together, they can provide real time data concurrently to our GUI.  Some import aspects are: 
+
+     wx.PostEvent(self._notify_window, SpeedEvent(newData))
+
+which signifies our gui that we have new data coming in, and posts it based on how we have defined the function `SpeedEvent` in our code.   
 
 
 
