@@ -67,9 +67,20 @@ The following lines show the commands used to send data that can be sent using C
 
      wx.PostEvent(self._notify_window, SpeedEvent(newData))
 
-which signifies our gui that we have new data coming in, and posts it based on how we have defined the function `SpeedEvent` in our code.  One thing that we had to keep in mind 
+which signifies our gui that we have new data coming in, and posts it based on how we have defined the function `SpeedEvent` in our code.  One thing that we had to keep in mind is that while having two threads, or "workers", certainly increases efficiency, it is important that we are cautious with what they are trying to access, since they are essentially running in parallel.  To combat any serious errors, we use a concept called `Lock()`, which locks a certain set of operations in our code, so that only one thread can use it at a time.  This is very useful so that both threads don't try to open the port and try to send data at the same time.
 
+The lock is first created by 
+     serialLock = threading.Lock()
 
+and then implemented by the `acquire` and `release` function
+
+     serialLock.aqcuire()
+     self.elm = serial.Serial(port, parity = serial.PARITY_NONE, stopbits = 1, bytesize = 8, timeout = 1)
+     print(self.elm.is_open)
+     self._port_connected = True
+     serialLock.release()
+
+This is how we are able to gather two different pieces of data in real time.  
 
 References:
 [2] https://www.elmelectronics.com/wp-content/uploads/2016/07/ELM327DS.pdf
