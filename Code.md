@@ -32,3 +32,31 @@ Then, we open that port for communication
                          print(e)
 
 The `wx.PostEvent` function will be covered later, in the threading section.  For now, all we need to know is that `serial.Serial()` is doing the bulk of the work, handling the initialization of that port to be ready for use.  We always want to wrap our port opening sections with try/except statements just in case we are not able to successfully connect to that port.  
+
+### Communicating with ELM327 and ECU
+  To be able to gather any useful data, the first thing we have to do is initialize our ELM327 chip.  To do this we send the following commands
+
+
+      #self.elm.write(b"ATZ\r\n")
+      #x = self.elm.readline()
+      #x = self.read_cmd()
+      #print(x)
+       
+      #echo off
+      self.elm.write(b"ATE0\r\n")
+      x = self.read_cmd()
+      print(x)
+
+All these lines do is tell the ELM327 to reset itself, and then turn the echo function off, since we don't care to see what we are sending it.  There are other parameters that one can play around with, including: turning on/off linefeeds, turning low power mode on, or turning headers on.  Most of these functions are not of great importance to us, and therefore we do not deal with them.  From there we are ready to send commands to the ECU to gather some data.  
+
+       self.send_command("010D")   #OBD command used to gather data about current RPMs
+       #self.send_command("010D")  #OBD command used to gather data about current speed
+	
+       while 1:
+          time.sleep(.1)
+          self.send_command("")
+          data = self.read_cmd()
+          newData = self.interpret(data)
+          print(newData)
+
+The following lines show 
