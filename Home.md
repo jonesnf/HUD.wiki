@@ -1,6 +1,6 @@
 This is our ECE 387 Final Group project Heads up display wiki!
 
-Our plans for our final project has since changed from our initial proposal, however, we included it below just reference how different our project is now.  The main culprit for why we had to change course is the fact that the OBD-II to UART adapter was sold out for a very long period of time.
+Our plans for our final project has since changed from our initial proposal, however, we included it below just reference how different our project is now.  The main culprit for why we had to change course is the fact that the OBD-II to UART adapter was sold out for a very long period of time.  To bypass the old proposal, and to get to the point, please head over to [Problem](https://github.com/jonesnf/HUD/wiki/Problem).
 
 This is also serving as a placeholder for our proposal.  Our proposal is the following: 
 
