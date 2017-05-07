@@ -67,9 +67,7 @@ The following lines show the commands used to send data that can be sent using C
 
      wx.PostEvent(self._notify_window, SpeedEvent(newData))
 
-which signifies our gui that we have new data coming in, and posts it based on how we have defined the function `SpeedEvent` in our code.   
-
-
+which signifies our gui that we have new data coming in, and posts it based on how we have defined the function `SpeedEvent` in our code.  One thing that we had to keep in mind 
 
 
 
