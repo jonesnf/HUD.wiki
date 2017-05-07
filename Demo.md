@@ -1,1 +1,1 @@
-The video displayed currently only shows one set of data coming in (RPM), however we are ironing out certain bugs, and a new video with both speed and RPM displaying should be up soon.
+The video displayed currently only shows one set of data coming in (RPM), however we are ironing out certain wrinkles in our program, and a new video with both speed and RPM displaying should be up soon.
