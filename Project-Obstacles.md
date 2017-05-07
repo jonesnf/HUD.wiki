@@ -1,0 +1,9 @@
+Every great project has it's obstacles that need to be overcome; from the Great Wall of China, to the Space Shuttle program.  This aspect is especially true with technical projects, where bugs are ineludible, strange errors are inevitable, and head scratching is unavoidable.  Fortunately, like the many great projects that came before us, ours incorporated every single one of those obstacles! 3/3! The unfortunate part is that, given the short time frame of this semester, our team was not able to climb over these mountainous obstacles.  Major obstacles that disabled us from completing our task includes: 
+
+### Bluetooth Connectivity with ELM327
+ Although we are still unsure of the root cause of this, we had an extremely frustrating time just trying to set up our ELM327 OBD Bluetooth adapter to connect with our raspberry pi.  This problem backed up our project longer than it should have, and a work around had to be sought after just to receive data from our car.  The work around, unfortunately, meant the ditching of our RPi, which was extremely unfortunate, because this makes our solution way less elegant.  However, for the sake of time, we could not spend anymore time trying to get these two modules to talk to each other.
+
+### Talk to ELM327 with PyOBD library
+  After providing a work around for our first problem, we then ran into our next one.  At first, we had a mindset of using a library, written in python, that would assist in the act of connecting, and talking to our Bluetooth ELM327 OBD module.  The thought behind this was that it would accelerate our project after the lost time dealing with the technical difficulties.  This, however, proved to be unsuccessful, and led to even more head scratching/confusion/flabbergasting.
+
+### Consistent Quality of Data transfer with ELM 327
